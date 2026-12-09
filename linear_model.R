@@ -1,12 +1,21 @@
  
-
+ #
+ # Changes
+ # 20261209: Noted presence of filtered records in input.  
+ # 
+ # 
  ###########################################################
  # read and process table
 
 t1 <- read.table("integrated_result.tsv", header=T, row.names=1,na.strings = "NA") 
 
-# model stepping will crash due to na's, remove last column which is full of these, and rm rows with them
-t1 <- t1[,1:21];t1 <- na.omit(t1)
+# model stepping will crash due to na's, remove last column which is full of these
+t1 <- t1[,1:21];
+
+# And remove rows with NAs. 
+# note, the input table retains the filtered data (low abundance pair classes) in case anyone is interested.
+# they are denoted by NA in pair class column thus will be filtered by the following command
+t1 <- na.omit(t1)
 
 # make multigene-multigene the baseline
 t1[,"class_pair"] <- with(t1, factor(class_pair, levels = c("GG","CG","GM","GO","GP","MM","MO","OO")))
